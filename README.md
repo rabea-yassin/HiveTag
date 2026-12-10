@@ -33,7 +33,7 @@ This is a learning-in-public project: an electronics and energy-harvesting journ
 | [backend/](backend/) | Ingest API and data model (FastAPI) |
 | [dashboard/](dashboard/) | Grafana provisioning |
 | [web/](web/) | Web app (later) |
-| [hardware/](hardware/) | KiCad projects, BOMs, enclosures |
+| [hardware/](hardware/) | Fusion Electronics designs, BOMs, enclosures |
 | [tools/](tools/) | Packet decoder, tag simulator, RF survey helper |
 
 ## Roadmap
@@ -52,5 +52,6 @@ Tasks and progress: [GitHub Issues](https://github.com/rabea-yassin/HiveTag/issu
 ## Next step
 
 1. Order the Phase 0 parts ([#1](https://github.com/rabea-yassin/HiveTag/issues/1)).
-2. While waiting for them: start the soldering practice kit and learn the multimeter, and install the nRF Connect SDK.
-3. Platform: write the v1 packet decoder and tag simulator in `tools/`, with tests.
+2. Tag v0 carrier board ([hardware/tag-v0-carrier/](hardware/tag-v0-carrier/)): routed with 0 DRC errors, Gerbers exported. When the XIAO arrives, check its row spacing against a 1:1 print of the board, then order the PCB.
+3. While waiting for parts: start the soldering practice kit and learn the multimeter, and install the nRF Connect SDK.
+4. Platform: write the v1 packet decoder and tag simulator in `tools/`, with tests.

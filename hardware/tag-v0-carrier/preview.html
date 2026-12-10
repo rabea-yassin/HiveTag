@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiveTag tag v0 carrier: preview</title>
+<style>
+  :root {
+    --bg: #f7f5ef; --ink: #1d1d1b; --muted: #6b6a64; --line: #d9d5c8;
+    --pcb: #2f6b3f; --pcb-edge: #1f4a2b; --silk: #f4f1e6; --pad: #d9a441;
+    --gnd: #4a4a4a; --v33: #c0392b; --sda: #2471a3; --scl: #b7950b; --hole: #f7f5ef;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 36px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .note { background: #fff8e1; border-left: 4px solid var(--pad); padding: 10px 14px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  svg { display: block; width: 100%; height: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; font-size: 14px; }
+  .controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  code { background: #efece2; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  ol li, ul li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>HiveTag tag v0 carrier board</h1>
+  <p class="sub">Preview for approval, before any Fusion Electronics work. Dimensions come from datasheets; the parts haven't arrived yet.</p>
+
+  <p>The carrier replaces the breadboard. The XIAO nRF52840 plugs into two sockets, the SHT40 breakout hangs on its STEMMA QT cable so it can sit in the brood nest away from the MCU's heat, and two small headers let the PPK2 power and measure the tag. Every part is through-hole on a 2.54 mm grid, so the soldering is the same as the practice kit.</p>
+
+  <h2>1. Block diagram</h2>
+  <div class="card">
+    <svg viewBox="0 0 860 230" role="img" aria-label="Block diagram: power sources feed the XIAO, which feeds the sensor through a jumper; I2C links XIAO and sensor">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d1d1b"/></marker>
+      </defs>
+      <g font-size="13" text-anchor="middle">
+        <rect x="10" y="20" width="150" height="54" rx="8" fill="#fff" stroke="#1d1d1b"/>
+        <text x="85" y="44">USB-C (laptop)</text><text x="85" y="62" fill="#6b6a64">Phase 0–1 power + flashing</text>
+        <rect x="10" y="140" width="150" height="54" rx="8" fill="#fff" stroke="#1d1d1b"/>
+        <text x="85" y="164">PPK2 → PWR_EXT</text><text x="85" y="182" fill="#6b6a64">Phase 2, USB unplugged</text>
+
+        <rect x="250" y="60" width="190" height="110" rx="10" fill="#e8f1ea" stroke="#2f6b3f" stroke-width="2"/>
+        <text x="345" y="92" font-weight="600">Seeed XIAO nRF52840</text>
+        <text x="345" y="112" fill="#6b6a64">in 2 × 1x7 sockets</text>
+        <text x="345" y="140">D4 = SDA · D5 = SCL</text>
+
+        <rect x="510" y="96" width="90" height="40" rx="8" fill="#fff" stroke="#c0392b"/>
+        <text x="555" y="121">JP_SENS</text>
+
+        <rect x="670" y="60" width="180" height="110" rx="10" fill="#fff" stroke="#1d1d1b"/>
+        <text x="760" y="92" font-weight="600">Adafruit SHT40 (4885)</text>
+        <text x="760" y="112" fill="#6b6a64">on STEMMA QT cable</text>
+        <text x="760" y="140">into the SENSOR socket</text>
+      </g>
+      <g fill="none" stroke-width="2.2">
+        <path d="M160 47 H205 V95 H248" stroke="#1d1d1b" marker-end="url(#arr)"/>
+        <path d="M160 167 H205 V135 H248" stroke="#c0392b" marker-end="url(#arr)"/>
+        <path d="M440 116 H508" stroke="#c0392b" marker-end="url(#arr)"/>
+        <path d="M600 116 H668" stroke="#c0392b" marker-end="url(#arr)"/>
+        <path d="M440 150 H640 V150 H668" stroke="#2471a3" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      </g>
+      <g font-size="12" fill="#6b6a64">
+        <text x="172" y="40">5 V</text>
+        <text x="172" y="190">3V3 rail</text>
+        <text x="448" y="108">3V3</text>
+        <text x="608" y="108">V+</text>
+        <text x="500" y="168">I2C (SDA, SCL) + GND</text>
+      </g>
+    </svg>
+  </div>
+
+  <h2>2. Board, top view (drawn to scale)</h2>
+  <div class="grid">
+    <div class="card">
+      <svg id="board" role="img" aria-label="Top view of the carrier board drawn to scale"></svg>
+      <div class="controls">
+        <label><input type="checkbox" id="showXiao" checked> XIAO outline</label>
+        <label><input type="checkbox" id="showNets" checked> Connections</label>
+        <label><input type="checkbox" id="showGrid"> 1 mm grid</label>
+      </div>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+        <tbody id="dims"></tbody>
+      </table>
+      <div class="note"><b>Check when the parts arrive:</b> the XIAO's row spacing (15.24 mm in Seeed's footprint) and its pin order. The board is built from these numbers, so a wrong one is cheap to fix now and costly after ordering.</div>
+      <p style="font-size:14px;color:var(--muted)">Colors: <span class="sw" style="background:var(--v33)"></span>3V3 <span class="sw" style="background:var(--gnd)"></span>GND <span class="sw" style="background:var(--sda)"></span>SDA <span class="sw" style="background:var(--scl)"></span>SCL. Lines show which pins connect, not the routed traces; routing happens in Fusion.</p>
+    </div>
+  </div>
+
+  <h2>3. Pin map</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Net</th><th>XIAO pin</th><th>nRF pin</th><th>SENSOR socket (cable wire)</th><th>Other</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:var(--v33)"></span>3V3</td><td>3V3 (right row, 3rd)</td><td>VDD</td><td>via JP_SENS → pin 2, V+ (red)</td><td>PWR_EXT pin 1</td></tr>
+        <tr><td><span class="sw" style="background:var(--gnd)"></span>GND</td><td>GND (right row, 2nd)</td><td>VSS</td><td>pin 1, GND (black)</td><td>PWR_EXT pin 2, ground pour</td></tr>
+        <tr><td><span class="sw" style="background:var(--sda)"></span>SDA</td><td>D4 (left row, 5th)</td><td>P0.04</td><td>pin 3, SDA (blue)</td><td>pull-up on the breakout</td></tr>
+        <tr><td><span class="sw" style="background:var(--scl)"></span>SCL</td><td>D5 (left row, 6th)</td><td>P0.05</td><td>pin 4, SCL (yellow)</td><td>pull-up on the breakout</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:0">The SENSOR socket follows the STEMMA QT order (GND, V+, SDA, SCL), so the cable's four jumper ends go in left to right by color: black, red, blue, yellow. The silkscreen prints the colors next to each pin. The other XIAO pins (5V, D0–D3, D6–D10) are left unconnected.</p>
+  </div>
+
+  <h2>4. How you'll use it</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Mode</th><th>Setup</th><th>What it measures</th></tr></thead>
+      <tbody>
+        <tr><td><b>Normal</b> (Phase 0–1)</td><td>USB-C into the XIAO; jumper on JP_SENS.</td><td>Nothing. Flash firmware and read data.</td></tr>
+        <tr><td><b>Whole tag</b> (Phase 2)</td><td>USB unplugged; PPK2 in source-meter mode on PWR_EXT (3.0 V); jumper on JP_SENS.</td><td>Energy per reading for the whole tag: MCU, radio and sensor.</td></tr>
+        <tr><td><b>Sensor only</b> (Phase 2)</td><td>Tag powered as above; jumper removed; PPK2 in ammeter mode across JP_SENS.</td><td>Current drawn by the SHT40 breakout alone.</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Never plug in USB while the PPK2 powers PWR_EXT.</b> Two supplies would fight over the 3V3 rail. The silkscreen will say so next to the header.</div>
+  </div>
+
+  <h2>5. Parts (BOM)</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Ref</th><th>Part</th><th>Qty</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>J1, J2</td><td>Female header 1x7, 2.54 mm, through-hole</td><td>2</td><td>Socket for the pre-soldered XIAO</td></tr>
+        <tr><td>J3</td><td>Female header 1x4, 2.54 mm</td><td>1</td><td>SENSOR: STEMMA QT cable plugs in</td></tr>
+        <tr><td>J4</td><td>Male header 1x2, 2.54 mm</td><td>1</td><td>PWR_EXT for the PPK2</td></tr>
+        <tr><td>JP1</td><td>Male header 1x2 + 2.54 mm jumper cap</td><td>1</td><td>JP_SENS</td></tr>
+        <tr><td>H1–H4</td><td>M2.5 mounting holes (2.7 mm, no copper)</td><td>4</td><td>For the enclosure later</td></tr>
+        <tr><td>PCB</td><td>2 layers, 1.6 mm FR-4, ground pour both sides</td><td>1</td><td>JLCPCB-style rules: 0.2 mm traces, 0.3 mm drills minimum</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:0">No resistors or capacitors: the breakout already has its I2C pull-ups and decoupling, and the XIAO has its own. The headers cost about $2 together.</p>
+  </div>
+
+  <h2>6. Design notes</h2>
+  <div class="card">
+    <ul>
+      <li><b>The sensor stays off the board.</b> The nRF and its regulator warm the board slightly. On a cable, the SHT40 measures the brood nest and not the electronics.</li>
+      <li><b>Storage voltage needs no extra parts.</b> The nRF52840's ADC can read its own supply voltage, which fills the <code>storage_mv</code> field of the packet.</li>
+      <li><b>For Phase 2, check the breakout</b> for a power LED or a regulator. Either one wastes energy on every reading, and Adafruit boards usually have a jumper to cut the LED.</li>
+      <li><b>USB at the board edge.</b> The XIAO's USB-C port lines up with the top edge, so a cable plugs in without hitting the board.</li>
+      <li><b>Out of scope for v0:</b> footprints for the harvest-then-fire parts (capacitor, voltage supervisor). They come in a later revision, once Phase 2 shows what's needed.</li>
+    </ul>
+  </div>
+
+  <h2>7. Please confirm</h2>
+  <div class="card">
+    <ol>
+      <li>Board size and layout: XIAO at the top with USB at the edge, sockets below it.</li>
+      <li>Four mounting holes, or two?</li>
+      <li>SENSOR socket in STEMMA QT order (black, red, blue, yellow).</li>
+      <li>The PPK2 header and the sensor jumper as shown.</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+// All dimensions in mm. Change a number here, reload, and the drawing follows.
+const P = {
+  boardW: 34, boardH: 40, corner: 2,
+  pitch: 2.54,
+  xiaoW: 17.8, xiaoL: 21,          // module body (Seeed datasheet)
+  xiaoRowGap: 15.24,               // row-to-row distance (Seeed footprint) - verify
+  xiaoFirstPinY: 3.88,             // y of the first pin; puts the module's USB end 1 mm from the top edge
+  usbOverhang: 1.2,                // USB-C shell past the module edge
+  sensorY: 28.5, extY: 35.4,
+  holeD: 2.7, holeInset: 3.2,
+};
+const S = 10; // px per mm in the SVG
+
+function draw() {
+  const showX = document.getElementById('showXiao').checked;
+  const showN = document.getElementById('showNets').checked;
+  const showG = document.getElementById('showGrid').checked;
+  const cx = P.boardW / 2;
+  const leftX = cx - P.xiaoRowGap / 2, rightX = cx + P.xiaoRowGap / 2;
+  const pinY = i => P.xiaoFirstPinY + i * P.pitch;
+  const xiaoTop = P.xiaoFirstPinY + 3 * P.pitch - P.xiaoL / 2;
+  const leftNames = ['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6'];
+  const rightNames = ['5V', 'GND', '3V3', 'D10', 'D9', 'D8', 'D7'];
+  const net = { 'D4': 'sda', 'D5': 'scl', 'GND': 'gnd', '3V3': 'v33' };
+  const col = { v33: 'var(--v33)', gnd: 'var(--gnd)', sda: 'var(--sda)', scl: 'var(--scl)' };
+
+  // Sensor socket J3: 4 pins centred; PWR_EXT J4 on the left, JP_SENS on the right
+  const j3 = [0, 1, 2, 3].map(i => ({ x: cx + (i - 1.5) * P.pitch, y: P.sensorY }));
+  const j3names = ['GND', 'V+', 'SDA', 'SCL'], j3nets = ['gnd', 'sens', 'sda', 'scl'];
+  const j3wire = ['black', 'red', 'blue', 'yellow'];
+  const j4 = [0, 1].map(i => ({ x: 8.6 + i * P.pitch, y: P.extY }));       // 3V3, GND
+  const jp = [0, 1].map(i => ({ x: P.boardW - 8.6 - P.pitch + i * P.pitch, y: P.extY })); // 3V3, SENS
+  const pad = (x, y, sq, c) => sq
+    ? `<rect x="${(x - 0.85) * S}" y="${(y - 0.85) * S}" width="${1.7 * S}" height="${1.7 * S}" fill="${c || 'var(--pad)'}"/><circle cx="${x * S}" cy="${y * S}" r="${0.5 * S}" fill="#1a3a22"/>`
+    : `<circle cx="${x * S}" cy="${y * S}" r="${0.85 * S}" fill="${c || 'var(--pad)'}"/><circle cx="${x * S}" cy="${y * S}" r="${0.5 * S}" fill="#1a3a22"/>`;
+  const txt = (x, y, t, o = {}) => `<text x="${x * S}" y="${y * S}" font-size="${(o.size || 1.3) * S}" fill="${o.fill || 'var(--silk)'}" text-anchor="${o.anchor || 'middle'}" ${o.extra || ''}>${t}</text>`;
+
+  let g = '';
+  const m = 6; // margin in mm for dimension labels
+  const W = (P.boardW + 2 * m) * S, H = (P.boardH + 2 * m) * S;
+  g += `<g transform="translate(${m * S},${m * S})">`;
+  g += `<rect x="0" y="0" width="${P.boardW * S}" height="${P.boardH * S}" rx="${P.corner * S}" fill="var(--pcb)" stroke="var(--pcb-edge)" stroke-width="3"/>`;
+  if (showG) {
+    for (let x = 1; x < P.boardW; x++) g += `<line x1="${x * S}" y1="0" x2="${x * S}" y2="${P.boardH * S}" stroke="#ffffff22" stroke-width="${x % 5 ? 0.5 : 1}"/>`;
+    for (let y = 1; y < P.boardH; y++) g += `<line x1="0" y1="${y * S}" x2="${P.boardW * S}" y2="${y * S}" stroke="#ffffff22" stroke-width="${y % 5 ? 0.5 : 1}"/>`;
+  }
+  // mounting holes
+  [[P.holeInset, P.holeInset], [P.boardW - P.holeInset, P.holeInset], [P.holeInset, P.boardH - P.holeInset], [P.boardW - P.holeInset, P.boardH - P.holeInset]]
+    .forEach(([x, y]) => { g += `<circle cx="${x * S}" cy="${y * S}" r="${P.holeD / 2 * S}" fill="var(--hole)" stroke="var(--silk)" stroke-width="1"/><circle cx="${x * S}" cy="${y * S}" r="${2.5 * S}" fill="none" stroke="var(--silk)" stroke-dasharray="3 3" stroke-width="1"/>`; });
+
+  // connections (under pads)
+  if (showN) {
+    const L = (a, c) => `<polyline points="${a.map(p => p.map(v => v * S).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${0.5 * S}" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>`;
+    const sda = [leftX, pinY(4)], scl = [leftX, pinY(5)], gnd = [rightX, pinY(1)], v33 = [rightX, pinY(2)];
+    g += L([sda, [leftX + 2.2, pinY(4)], [leftX + 2.2, 24.2], [j3[2].x, 24.2], [j3[2].x, j3[2].y]], col.sda);
+    g += L([scl, [leftX + 1.2, pinY(5)], [leftX + 1.2, 25.6], [j3[3].x + 1.6, 25.6], [j3[3].x + 1.6, P.sensorY], [j3[3].x, P.sensorY]], col.scl);
+    g += L([v33, [rightX - 1.6, pinY(2)], [rightX - 1.6, 32.2], [jp[0].x - 1.2, 32.2], [jp[0].x - 1.2, jp[0].y], [jp[0].x, jp[0].y], [jp[0].x, jp[0].y]], col.v33);
+    g += L([[jp[1].x, jp[1].y], [jp[1].x, 31.2], [j3[1].x, 31.2], [j3[1].x, j3[1].y]], col.v33);
+    g += L([[jp[0].x - 1.2, 32.2], [j4[0].x, 32.2], [j4[0].x, j4[0].y]], col.v33);
+    g += L([gnd, [rightX + 1.6, pinY(1)], [rightX + 1.6, 37.6], [j4[1].x, 37.6], [j4[1].x, j4[1].y]], col.gnd);
+    g += L([[j3[0].x, j3[0].y], [j3[0].x, 37.6]], col.gnd);
+  }
+
+  // XIAO sockets J1 (left) J2 (right)
+  for (let i = 0; i < 7; i++) {
+    const ln = leftNames[i], rn = rightNames[i];
+    g += pad(leftX, pinY(i), i === 0, net[ln] ? col[net[ln]] : null);
+    g += pad(rightX, pinY(i), i === 0, net[rn] ? col[net[rn]] : null);
+    g += txt(leftX - 1.4, pinY(i) + 0.45, ln, { anchor: 'end', size: 1.1 });
+    g += txt(rightX + 1.4, pinY(i) + 0.45, rn, { anchor: 'start', size: 1.1 });
+  }
+  g += `<rect x="${(leftX - 1.27) * S}" y="${(pinY(0) - 1.27) * S}" width="${2.54 * S}" height="${7 * 2.54 * S}" fill="none" stroke="var(--silk)" stroke-width="1"/>`;
+  g += `<rect x="${(rightX - 1.27) * S}" y="${(pinY(0) - 1.27) * S}" width="${2.54 * S}" height="${7 * 2.54 * S}" fill="none" stroke="var(--silk)" stroke-width="1"/>`;
+  g += txt(leftX, pinY(6) + 2.8, 'J1', { size: 1.1 }) + txt(rightX, pinY(6) + 2.8, 'J2', { size: 1.1 });
+
+  // J3 sensor
+  j3.forEach((p, i) => {
+    g += pad(p.x, p.y, i === 0, col[j3nets[i]] || 'var(--v33)');
+    g += txt(p.x, p.y - 1.6, j3names[i], { size: 0.95 });
+    g += txt(p.x, p.y + 2.5, j3wire[i].slice(0, 3), { size: 0.85 });
+  });
+  g += `<rect x="${(j3[0].x - 1.27) * S}" y="${(P.sensorY - 1.27) * S}" width="${4 * 2.54 * S}" height="${2.54 * S}" fill="none" stroke="var(--silk)" stroke-width="1"/>`;
+  g += txt(j3[0].x - 1.9, P.sensorY + 0.45, 'J3 SENSOR', { anchor: 'end', size: 1.0 });
+
+  // J4 PWR_EXT and JP1 JP_SENS
+  j4.forEach((p, i) => { g += pad(p.x, p.y, i === 0, i ? col.gnd : col.v33); });
+  g += txt(j4[0].x + 1.27, P.extY + 2.6, 'J4 PPK2', { size: 1.0 });
+  g += txt(j4[0].x, P.extY - 1.6, '+', { size: 1.3 }) + txt(j4[1].x, P.extY - 1.6, '−', { size: 1.3 });
+  jp.forEach((p, i) => { g += pad(p.x, p.y, i === 0, col.v33); });
+  g += `<rect x="${(jp[0].x - 1.27) * S}" y="${(P.extY - 1.27) * S}" width="${2 * 2.54 * S}" height="${2.54 * S}" fill="none" stroke="var(--silk)" stroke-width="1"/>`;
+  g += txt(jp[0].x + 1.27, P.extY + 2.6, 'JP1 SENS', { size: 1.0 });
+  g += txt(cx, P.boardH - 1.0, 'NO USB WITH PPK2', { size: 0.9 });
+
+  // XIAO outline
+  if (showX) {
+    const x0 = cx - P.xiaoW / 2;
+    g += `<rect x="${x0 * S}" y="${xiaoTop * S}" width="${P.xiaoW * S}" height="${P.xiaoL * S}" rx="${1.2 * S}" fill="#1b1b1b55" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    g += `<rect x="${(cx - 4.5) * S}" y="${(xiaoTop - P.usbOverhang) * S}" width="${9 * S}" height="${(7.4 + P.usbOverhang) * S}" rx="${1.2 * S}" fill="#c9c9c9" stroke="#888"/>`;
+    g += txt(cx, xiaoTop + 3.6, 'USB-C', { fill: '#333', size: 1.2 });
+    g += txt(cx, xiaoTop + 12, 'XIAO nRF52840', { size: 1.4, extra: 'font-weight="600"' });
+    g += txt(cx, xiaoTop + 14, '(plugs in)', { size: 1.1 });
+  }
+  g += '</g>';
+
+  // dimensions
+  const dim = (x1, y1, x2, y2, label, vertical) => {
+    const lx = (x1 + x2) / 2, ly = (y1 + y2) / 2;
+    return `<line x1="${x1 * S}" y1="${y1 * S}" x2="${x2 * S}" y2="${y2 * S}" stroke="#6b6a64" stroke-width="1"/>`
+      + `<text x="${lx * S}" y="${ly * S}" font-size="12" fill="#6b6a64" text-anchor="middle" ${vertical ? `transform="rotate(-90 ${lx * S} ${ly * S})" dy="-4"` : 'dy="-4"'}>${label}</text>`;
+  };
+  g += dim(m, m - 2.5, m + P.boardW, m - 2.5, `${P.boardW} mm`);
+  g += dim(m - 2.5, m, m - 2.5, m + P.boardH, `${P.boardH} mm`, true);
+
+  const svg = document.getElementById('board');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+
+  document.getElementById('dims').innerHTML = [
+    ['Board', `${P.boardW} × ${P.boardH} mm, 2 layers (${(P.boardW * P.boardH / 100).toFixed(1)} cm²)`],
+    ['XIAO module', `${P.xiaoL} × ${P.xiaoW} mm`],
+    ['XIAO socket rows', `${P.xiaoRowGap} mm apart, 7 pins at ${P.pitch} mm`],
+    ['Sensor socket J3', `1x4, ${P.boardH - P.sensorY} mm from the bottom edge`],
+    ['PPK2 header J4 / jumper JP1', '1x2 each, along the bottom edge'],
+    ['Mounting holes', `4 × M2.5 (Ø${P.holeD} mm), ${P.holeInset} mm from the edges`],
+  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+}
+['showXiao', 'showNets', 'showGrid'].forEach(id => document.getElementById(id).addEventListener('change', draw));
+draw();
+</script>
+</body>
+</html>
