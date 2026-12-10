@@ -14,3 +14,4 @@ To add one: copy [TEMPLATE.md](TEMPLATE.md) to `NNNN-short-title.md` with the ne
 | [0006](0006-nfc-claiming.md) | Tags are claimed with a passive NFC sticker | Accepted |
 | [0007](0007-dev-boards-first.md) | Start with dev boards, USB powered and solder-free | Accepted |
 | [0008](0008-dual-power-modes.md) | Firmware supports two power modes | Accepted |
+| [0009](0009-fusion-electronics.md) | Design schematics and PCBs in Fusion Electronics | Accepted |
